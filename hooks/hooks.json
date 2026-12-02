@@ -1,0 +1,62 @@
+{
+  "description": "agent、fork skill、inline skill 開始後第一次呼叫工具時，在工具執行前顯示實際執行的 model（讀 transcript 裡那筆 API 回應的 message.model）；不符時依 MODEL_TRACE_ON_MISMATCH 提醒、暫停詢問或擋下。",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/model-trace/scripts/model_trace.py\" hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/model-trace/scripts/model_trace.py\" hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/model-trace/scripts/model_trace.py\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/model-trace/scripts/model_trace.py\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/model-trace/scripts/model_trace.py\" hook",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

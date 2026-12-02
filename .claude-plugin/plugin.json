@@ -1,0 +1,5 @@
+{
+  "name": "model-trace",
+  "version": "0.2.0",
+  "description": "即時查出每次呼叫 agent 與 skill 時實際執行的 model：agent、fork skill、inline skill 開始後第一次呼叫工具時，hook 在工具執行前讀那筆 API 回應的 message.model 並顯示，和要求的 model 不符時可設定為提醒、暫停詢問或擋下。model-trace skill 可隨時列出整個 session 或最新一回合的完整時間軸。只讀 transcript，所有輸出為繁體中文。"
+}
